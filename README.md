@@ -28,6 +28,7 @@
 - `deploy-to-yc.sh` — создает или обновляет Cloud Function и API Gateway.
 - `set-telegram-webhook.sh` — вызывает Telegram `setWebhook`.
 - `.env.example` — шаблон локального файла окружения.
+- `.devcontainer/` — dev container с `uv`, `yc` и системными утилитами.
 
 ## Как это работает
 
@@ -41,6 +42,38 @@
 ## Быстрый старт
 
 Ниже инструкции для агента. Действуй как мастер по установке, проведи пользователя по шагам, помоги ему выполнить требуемые действия.
+
+### 0. Опционально: открыть в dev container
+
+В репозитории уже есть готовый dev container. Он ставит:
+
+- `python3.14`
+- `uv`
+- `codex`
+- `yc`
+- `zip`
+- `unzip`
+- `curl`
+- `jq`
+- `git`
+- `ripgrep`
+
+Если открыть проект в VS Code Dev Containers / Cursor / Codespaces-совместимой среде, контейнер автоматически выполнит:
+
+```bash
+uv sync
+```
+
+IDE также установит extension `OpenAI.chatgpt` вместе с Python tooling из `devcontainer.json`.
+
+Конфиг Yandex Cloud монтируется из хоста в контейнер по пути `~/.config/yandex-cloud`, так что `yc` внутри контейнера сможет использовать уже существующую локальную авторизацию.
+
+Для `codex` контейнер также монтирует:
+
+- `~/.codex` -> `/home/vscode/.codex`
+- `~/.gitconfig` -> `/home/vscode/.gitconfig`
+
+За счет этого `codex` внутри контейнера использует тот же `auth.json`, `config.toml`, историю и git-конфиг, что и на хосте.
 
 ### 1. Подготовить окружение
 

@@ -1,0 +1,11 @@
+[project]
+name = "yandex-cloud-tg-bot-setup"
+version = "0.1.0"
+description = "Minimal Telegram echo bot template for Yandex Cloud Serverless Functions"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "python-dotenv>=1.2.2",
+    "python-telegram-bot>=22.6",
+]
+
